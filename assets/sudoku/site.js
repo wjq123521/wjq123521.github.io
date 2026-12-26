@@ -4,14 +4,14 @@ const $$ = selector => [...document.querySelectorAll(selector)];
 const languages = {
   'en-US': {
     checking:'Checking the App Store…', unavailable:'We couldn’t find the iOS version on the App Store yet. You can play a fruit puzzle here while you wait.',
-    lookupFailed:'We couldn’t reach the App Store. Check your connection and try again.',
+    lookupFailed:'We couldn’t check availability. Try again or visit the App Store. The listing opens once the app is released.',
     code:'EN', home:'Daily challenge on the home screen', policy:'', fruits:['Cherries','Orange','Grapes','Apple'],
     empty:'Empty', row:'Row', col:'Column', right:'Nice!', wrong:'Give that square another try.', win:'Perfect! You solved it.',
     left:'left', boardTitle:'Sudoku Master • Fruit Sudoku, classic puzzles & daily challenges'
   },
   'zh-Hans': {
     appleDevices:'iPhone 和 iPad', checking:'正在查询 App Store…', unavailable:'暂未在 App Store 查到 iOS 版。上架后可从这里下载，先来一局水果数独吧！',
-    lookupFailed:'暂时无法连接 App Store，请检查网络后重试。', retry:'重新查询', playHere:'先试玩一局',
+    direct:'在 App Store 查看', lookupFailed:'暂时无法确认上架状态。你可以重试，也可以直接到 App Store 查看。应用上架后才能打开详情页。', retry:'重新查询', playHere:'先试玩一局',
     code:'简中', home:'首页的每日挑战入口', policy:'zh/', nav:'首页导航', play:'试玩', modes:'游戏模式', support:'玩家支持', language:'选择语言', download:'下载游戏',
     title1:'给数独', title2:'加点水果味。', intro:'先来一局水果数独，再闯 600 个趣味关卡。\n每天一道新题，和全球玩家比拼速度。',
     get:'下载渠道', how:'怎么玩', demo:'水果数独试玩', board:'四行四列棋盘', choices:'选择水果', try:'试一试', another:'再来一局',
@@ -32,7 +32,7 @@ const languages = {
   },
   'zh-Hant': {
     appleDevices:'iPhone 和 iPad', checking:'正在查詢 App Store…', unavailable:'暫時找不到 iOS 版。上架後可從這裡下載，先來一局水果數獨吧！',
-    lookupFailed:'暫時無法連上 App Store，請檢查網路後重試。', retry:'重新查詢', playHere:'先試玩一局',
+    direct:'在 App Store 查看', lookupFailed:'暫時無法確認上架狀態。你可以重試，也可以直接到 App Store 查看。上架後才能開啟產品頁面。', retry:'重新查詢', playHere:'先試玩一局',
     code:'繁中', home:'首頁的每日挑戰入口', policy:'zh_TW/', nav:'首頁導覽', play:'試玩', modes:'遊戲模式', support:'玩家支援', language:'選擇語言', download:'下載遊戲',
     title1:'給數獨', title2:'加點水果味。', intro:'先來一局水果數獨，再闖 600 個趣味關卡。\n每天一道新題，和全球玩家比拚速度。',
     get:'下載平台', how:'怎麼玩', demo:'水果數獨試玩', board:'四乘四棋盤', choices:'選擇水果', try:'試試看', another:'再玩一局',
@@ -219,6 +219,8 @@ const statusText = $('#availability');
 const retry = $('#retry');
 const playHere = $('#downloads [value="start"]');
 const apple = $('#stores .ios');
+const direct = $('#apple-direct');
+direct.href = apple.href;
 let lookup;
 
 function openDownloads() {
@@ -232,50 +234,64 @@ $('.nav-download').addEventListener('click', event => {
   platforms.replaceChildren(...$$('#stores a').map(link => link.cloneNode(true)));
   platforms.querySelector('.ios').addEventListener('click', checkApple);
   statusText.textContent = '';
-  playHere.hidden = retry.hidden = true;
+  direct.hidden = playHere.hidden = retry.hidden = true;
   openDownloads();
 });
 
-// Only check on an explicit tap. Verify both IDs before opening the region-neutral URL.
-async function checkApple(event) {
+// Apple's cross-site callback runs in an isolated document, only after a tap.
+// Accept messages from this frame alone. Never navigate to a URL from the response.
+function checkApple(event) {
   event.preventDefault();
   if (lookup) return;
   platforms.replaceChildren();
-  playHere.hidden = retry.hidden = true;
+  direct.hidden = playHere.hidden = retry.hidden = true;
   statusText.textContent = strings.checking;
   openDownloads();
-  const request = new AbortController();
-  lookup = request;
-  const timer = setTimeout(() => request.abort(), 5000);
-  try {
-    const id = apple.pathname.split('/id').pop();
-    const response = await fetch('https://itunes.apple.com/lookup?id=' + id + '&country=us', {
-      credentials: 'omit', referrerPolicy: 'no-referrer', signal: request.signal
-    });
-    if (!response.ok) throw Error('App Store lookup failed');
-    const {results} = await response.json();
-    if (!downloads.open || lookup !== request) return;
-    if (results.some(app => String(app.trackId) === id && app.bundleId === 'com.tinagame.sudoku')) {
+
+  const id = apple.pathname.split('/id').pop();
+  const frame = document.createElement('iframe');
+  frame.hidden = true;
+  frame.title = 'App Store';
+  frame.sandbox = 'allow-scripts';
+  frame.referrerPolicy = 'no-referrer';
+  const timer = setTimeout(() => finish(null), 5000);
+  function receive(message) {
+    if (message.source === frame.contentWindow && message.origin === 'null') {
+      finish(message.data?.results);
+    }
+  }
+  function stop() {
+    clearTimeout(timer);
+    window.removeEventListener('message', receive);
+    frame.remove();
+    lookup = null;
+  }
+  function finish(results) {
+    stop();
+    if (!downloads.open) return;
+    if (!Array.isArray(results)) {
+      statusText.textContent = strings.lookupFailed;
+      direct.hidden = retry.hidden = false;
+    } else if (results.some(app => String(app?.trackId) === id && app.bundleId === 'com.tinagame.sudoku')) {
       downloads.close();
       location.assign(apple.href);
       return;
+    } else {
+      statusText.textContent = strings.unavailable;
     }
-    statusText.textContent = strings.unavailable;
-  } catch {
-    if (!downloads.open || lookup !== request) return;
-    statusText.textContent = strings.lookupFailed;
-    retry.hidden = false;
-  } finally {
-    clearTimeout(timer);
-    if (lookup === request) lookup = null;
+    playHere.hidden = false;
   }
-  playHere.hidden = false;
+  lookup = stop;
+  window.addEventListener('message', receive);
+  frame.srcdoc = '<script>function appleResult(data){parent.postMessage(data,"*")}<\/script>' +
+    '<script referrerpolicy="no-referrer" onerror="appleResult(null)" src="https://itunes.apple.com/lookup?id=' +
+    encodeURIComponent(id) + '&amp;country=us&amp;entity=software&amp;callback=appleResult"><\/script>';
+  document.body.append(frame);
 }
 apple.addEventListener('click', checkApple);
 retry.addEventListener('click', checkApple);
 downloads.addEventListener('close', () => {
-  lookup?.abort();
-  lookup = null;
+  lookup?.();
   if (downloads.returnValue === 'start') focusGame();
 });
 
