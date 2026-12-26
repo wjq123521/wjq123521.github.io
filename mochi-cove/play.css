@@ -1,0 +1,194 @@
+#mini {
+  container-type: inline-size;
+  position: relative;
+  box-sizing: border-box;
+  width: min(100%, 500px);
+  margin-inline: auto;
+  padding: 7px;
+  color: #083f68;
+  border: 4px solid #fff;
+  border-radius: 33px;
+  background: linear-gradient(150deg, #078dce, #0363a7 60%, #05c9cf);
+  box-shadow: 0 5px 0 #065f93, 0 14px 26px #05588233, inset 0 3px 0 #63d6f6;
+  text-align: center;
+}
+#mini button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+#mini button:focus-visible {
+  outline: 3px solid #622c9c;
+  outline-offset: 1px;
+  z-index: 2;
+}
+#mini button:disabled { cursor: default }
+#mini .mc-head {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  padding: 1cqw 1.8cqw 2cqw 3cqw;
+}
+#mini .mc-head button {
+  width: clamp(36px, 9cqw, 44px);
+  aspect-ratio: 1;
+  background: linear-gradient(white, #bdf7ff);
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: inset 0 -3px 0 #6dd2ee, 0 3px 0 #00477d;
+}
+#mini .mc-head button:disabled { opacity: .5 }
+#mini .mc-head button:active:not(:disabled), #mini .mc-replay:active { transform: translateY(2px) }
+#mini .mc-head button svg {
+  width: 62%;
+  height: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#mini .mc-stars { display: flex; gap: .6cqw }
+#mini .mc-stars svg {
+  width: 6.1cqw;
+  height: auto;
+  fill: #024e83;
+  stroke: #65d2f9;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+#mini .mc-stars .lit {
+  fill: #ffbf1a;
+  stroke: #fffa99;
+  filter: drop-shadow(0 2px #e27509);
+}
+#mini .mc-count {
+  margin-right: auto;
+  white-space: nowrap;
+  color: white;
+  font-size: clamp(14px, 5cqw, 23px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+#mini .mc-sand {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 2.7cqw 2.1cqw;
+  background:
+    radial-gradient(circle at 16% 38%, #fff9 1px, transparent 2px) 0 0 / 12cqw 16cqw,
+    radial-gradient(circle at 91% 84%, #efa83d47 1.5px, transparent 2px) 0 0 / 19cqw 13cqw,
+    radial-gradient(ellipse, #fff8dd 27%, #ffe7a6 75%, #ffcf79);
+  border: 4px solid white;
+  border-radius: 24px;
+  box-shadow: inset 0 3px 0 #ffc3777a, 0 3px 0 #00477d88;
+}
+#mini .mc-piece {
+  position: relative;
+  min-width: 0;
+  aspect-ratio: 1;
+  width: 100%;
+  border-radius: 38%;
+}
+#mini img { display: block; width: 100%; height: auto; user-select: none }
+#mini .mc-piece img {
+  width: 97%;
+  transform: rotate(-7deg);
+  filter: drop-shadow(0 2px 0 #fff) drop-shadow(0 4px 1px #a86a294f);
+  transition: transform .18s ease;
+}
+#mini .mc-piece:nth-child(3n + 1) img { transform: rotate(9deg) }
+#mini .mc-piece:nth-child(4n) img { transform: rotate(1deg) }
+#mini .mc-piece.taken img { visibility: hidden }
+#mini .mc-piece.taken::after {
+  position: absolute;
+  content: '';
+  width: 35%;
+  height: 15%;
+  border-radius: 50%;
+  background: #db9b4e2e;
+  box-shadow: inset 0 2px 0 #bd761829, 0 2px 0 #fff7;
+}
+#mini .mc-piece.matched::before {
+  position: absolute;
+  content: '✦';
+  color: #ffaf00;
+  text-shadow: .32em -.4em #fff, -.46em .11em #f99400;
+  font-size: 10cqw;
+  opacity: 0;
+  animation: mochi-glint .45s ease-out;
+}
+@media (hover: hover) {
+  #mini .mc-piece:enabled:hover img { transform: translateY(-4%) scale(1.12) rotate(3deg) }
+}
+#mini .mc-piece:enabled:active img { transform: scale(.9) }
+#mini .mc-tray {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1cqw;
+  margin-top: 2cqw;
+  padding: 1.3cqw;
+  background: #e1fcff;
+  border: 2px solid white;
+  border-radius: 19px;
+  box-shadow: 0 2px 0 #00477d88;
+}
+#mini .mc-tray span {
+  aspect-ratio: 1;
+  min-width: 0;
+  background: linear-gradient(#8bd5e4, #d9fbff);
+  border-radius: 24%;
+  box-shadow: inset 0 2px 1px #237aa080;
+}
+#mini .land img { animation: mochi-land .23s ease-out }
+#mini .mc-result:not([hidden]) {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 3cqw;
+  padding: 4cqw;
+  border-radius: inherit;
+  background: #fff8d3ed;
+  font-size: clamp(17px, 6cqw, 27px);
+  line-height: 1.25;
+}
+#mini .mc-result strong { font-weight: 900 }
+#mini .mc-replay {
+  padding: .52em 1.8em;
+  border: 3px solid white;
+  border-radius: 99px;
+  background: linear-gradient(#ffe88d 10%, #ffb51b);
+  color: #663005;
+  box-shadow: inset 0 -3px #f19518, 0 3px 0 #cb6702;
+  font-size: clamp(16px, 4.8cqw, 21px);
+  font-weight: 900;
+}
+#mini .mc-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@keyframes mochi-glint {
+  from { transform: scale(.6); opacity: 1 }
+  to { transform: translateY(-55%) scale(1.6) rotate(24deg); opacity: 0 }
+}
+@keyframes mochi-land {
+  0% { transform: translateY(-18%) scale(.72) }
+  60% { transform: scale(1.1) }
+  100% { transform: scale(1) }
+}
+@media (prefers-reduced-motion: reduce) {
+  #mini .mc-piece img { transition: none }
+  #mini .mc-piece.matched::before, #mini .land img { animation: none }
+}
