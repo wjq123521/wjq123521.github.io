@@ -52,10 +52,20 @@ h1>span{display:block}
 .underline{position:absolute;width:65%;height:24%;bottom:-24%;left:17%;transform:rotate(-1deg)}
 .stroke-rays{position:absolute;color:#ffb11b;right:-2%;top:-11%;width:10%;transform:rotate(-4deg)}
 .intro p{color:var(--text);max-width:23em;font-size:clamp(18px,1.54vw,22px);line-height:1.55;margin:2.2em 0 1.55em;font-weight:650;text-wrap:pretty}
-.actions{gap:clamp(20px,2vw,34px)}
-.store{gap:12px;padding:12px 21px;background:#161329;border-radius:17px;color:white;box-shadow:0 8px 18px #1507341c;font:700 23px/1.03 var(--font);letter-spacing:-.6px}
+.actions{gap:clamp(12px,1.2vw,18px);scroll-margin:24px;max-width:445px}
+.actions .store{flex:1}
+.intro .how{margin-top:24px}
+#downloads{width:390px}
+.app-icon{border-radius:24%;margin:2px auto;box-shadow:0 6px 14px #502eb829}
+#downloads h2{margin-bottom:18px;font-size:30px}
+.platforms{display:grid;gap:15px;max-width:225px;margin:auto}
+.platforms:empty,#availability:empty{display:none}
+#downloads .cta + .cta:not([hidden]){margin-top:18px}
+#retry:not([hidden]) + .cta{color:var(--purple);background:none;box-shadow:none;margin-bottom:0;padding:7px}
+.store{justify-content:center;white-space:nowrap;text-align:left;min-width:0;gap:12px;padding:12px 14px;background:#161329;border-radius:17px;color:white;box-shadow:0 8px 18px #1507341c;font:700 23px/1.03 var(--font);letter-spacing:-.6px}
 .store svg{width:32px;height:36px}
 .store small{display:block;letter-spacing:.07em;font:800 10.5px/1.3 var(--font);margin-bottom:1px}
+.ios small{letter-spacing:.03em}
 .how{gap:9px;font-size:18px;font-weight:900}
 .how svg{color:var(--purple);width:25px;height:25px}
 :lang(zh) h1{font-size:clamp(58px,6.25vw,88px);line-height:1.16;font-weight:950;letter-spacing:-.055em}
@@ -191,9 +201,13 @@ html:has(dialog[open]){overflow:hidden}
   .support{padding-inline:0}
   .brand{font-size:24px;gap:8px}
 }
+@media(min-width:741px) and (max-width:1100px){
+  .grapes{left:0;width:16%}
+  .actions{width:96%}
+}
 @media(max-width:940px){
   nav{display:none}
-  .store{padding:11px 14px;font-size:20px;gap:9px}
+  .store{padding:11px 9px;font-size:18px;gap:7px}
   .store svg{width:27px}
   .how{font-size:16px;gap:6px}
   .hero h1{font-size:6.9vw}
@@ -225,7 +239,8 @@ html:has(dialog[open]){overflow:hidden}
   .hero h1{font-size:clamp(47px,11.5vw,70px);margin:auto}
   .stroke-rays{right:-2%;top:-10%}
   .intro p{font-size:17px;line-height:1.45;margin:1.65em auto 1.18em;max-width:25em}
-  .actions{justify-content:center;gap:24px}
+  .actions{justify-content:center;gap:14px;margin:auto}
+  .intro .how{margin:17px auto 0}
   .demo{width:min(100%,450px)}
   .nudge{right:104%}
   .grapes{left:-2%}.cherries{right:-3%}
@@ -259,11 +274,14 @@ html:has(dialog[open]){overflow:hidden}
   header{padding:16px 0}
   .brand{font-size:22px}
   .language{font-size:14px;gap:4px;padding:8px 2px}
-  .hero{gap:39px;padding:18px 0 68px}
+  .hero{gap:32px;padding:12px 0 68px}
+  .intro{width:100%}
+  .actions{max-width:360px;gap:12px}
+  .intro .how{margin:14px auto 0}
   .hero h1{font-size:12.25vw}
   .intro p{font-size:clamp(15px,4.05vw,17px)}
   :lang(zh) .intro p{font-size:clamp(14px,4.3vw,17px)}
-  .store{font-size:18px;gap:8px;padding:9px 14px;border-radius:13px}
+  .store{font-size:18px;gap:8px;padding:9px 7px;border-radius:13px}
   .store svg{width:24px;height:30px}
   .store small{font-size:9px}
   .how{font-size:15px}
@@ -282,9 +300,9 @@ html:has(dialog[open]){overflow:hidden}
   .features img{width:33px}
   .features b{font-size:15px}
   .features span{font-size:11px}
-  .actions{gap:14px}
+  .actions{gap:9px}
   .how{font-size:14px}
-  .store{font-size:16px}
+  .store{font-size:16px;gap:5px;padding-inline:5px}
   .brand{font-size:20px}
   .brand img{width:34px;height:34px}
 }
