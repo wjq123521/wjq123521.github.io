@@ -152,7 +152,7 @@ dialog::backdrop{background:#002b52c9}
 .platforms{border-radius:24px;background:#d5f5fb;padding:4px}
 .platforms button{width:50%;gap:6px;border-radius:20px;font-weight:950;font-size:16px;height:40px}
 .platforms button[aria-pressed=true]{color:white;background:#024a7c}
-.code img{margin:20px auto 12px;border-radius:18px;box-shadow:0 3px 18px #0172ad20}
+.code svg{display:block;width:176px;height:176px;stroke:none;stroke-width:1;stroke-linecap:butt;margin:20px auto 12px;border-radius:18px;box-shadow:0 3px 18px #0172ad20}
 .status{font-size:16px;text-wrap:pretty;margin:14px 0 19px;line-height:1.5}
 .launch{width:100%;padding:14px 8px 17px;font-size:20px;text-shadow:0 1px 3px #00578f}
 .launch svg{transform:rotate(-45deg)}

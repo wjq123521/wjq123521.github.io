@@ -136,8 +136,10 @@
     all('.platforms button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.platform === platform)));
     launch.href = link.href;
     $('span', launch).textContent = store;
-    $('.code img').src = 'assets/' + platform + '.svg';
-    $('.code img').alt = words.qr + ' ' + store;
+    for (const qr of all('[data-qr]')) {
+      qr.toggleAttribute('hidden', qr.dataset.qr !== platform);
+      if (qr.dataset.qr === platform) qr.setAttribute('aria-label', words.qr + ' ' + store);
+    }
     fallback.hidden = true;
     $('span', copy).textContent = words.copy;
     status.textContent = stateText(platform === 'ios' ? appleState || 'checking' : 'android');
