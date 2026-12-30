@@ -8,7 +8,7 @@ const coveText = {
     "tour": "Explore",
     "get": "Download",
     "try": "Play a round",
-    "availability": "Android in testing · iOS coming soon",
+    "availability": "Android in testing · Available on iOS",
     "playTitle": "Three of a kind!",
     "playText": "Tap a treasure to put it in your tray. Three of a kind disappear together. Can you clear all five sets before you fill up the six slots?",
     "next": "Explore the cove",
@@ -25,10 +25,7 @@ const coveText = {
     "offlineQ": "Can I play offline?",
     "offlineA": "You can play story levels offline as a guest. Sign in online to back up your progress.",
     "android": "Only invited testers can download the game. Open Google Play with the account you used to join the test.",
-    "ios": "This game isn’t listed in the {region} App Store yet. Save the link for launch or try a round here.",
-    "checking": "Checking the App Store…",
-    "unknown": "We couldn’t verify availability. Check the listing in your App Store.",
-    "live": "Open the App Store on your iPhone or iPad to get the game.",
+    "ios": "Open the App Store on your iPhone or iPad. Availability depends on your Apple Account country or region.",
     "copy": "Copy link",
     "copied": "Link copied",
     "prev": "Previous screenshot",
@@ -49,8 +46,7 @@ const coveText = {
     "languages": "English and Chinese",
     "language": "Language",
     "privacy": "Privacy policy",
-    "delete": "Request account deletion",
-    "androidLiveIos": "Android in testing · Available on iOS"
+    "delete": "Request account deletion"
   },
   "fr": {
     "name": "Mochi Cove",
@@ -61,7 +57,7 @@ const coveText = {
     "tour": "Découvrir",
     "get": "Télécharger",
     "try": "Faire une partie",
-    "availability": "Android en test · Bientôt sur iOS",
+    "availability": "Android en test · Disponible sur iOS",
     "playTitle": "Par trois, c’est gagné !",
     "playText": "Touche un trésor pour le mettre sur ton plateau. Trois trésors identiques disparaissent ensemble. Peux-tu former les cinq trios avant de remplir les six cases ?",
     "next": "Explorer la baie",
@@ -78,10 +74,7 @@ const coveText = {
     "offlineQ": "Peut-on jouer hors ligne ?",
     "offlineA": "Tu peux jouer aux niveaux de l’histoire hors ligne en mode invité. Pour sauvegarder ta progression en ligne, connecte-toi à ton compte.",
     "android": "Seuls les testeurs invités peuvent télécharger le jeu. Ouvre Google Play avec le compte qui a rejoint le test.",
-    "ios": "Le jeu n’est pas encore disponible sur l’App Store ({region}). Garde ce lien pour sa sortie ou joue ici en attendant.",
-    "checking": "Vérification sur l’App Store…",
-    "unknown": "Disponibilité non vérifiée. Consulte la fiche dans ton App Store.",
-    "live": "Ouvre l’App Store sur ton iPhone ou ton iPad pour télécharger le jeu.",
+    "ios": "Ouvre l’App Store sur ton iPhone ou ton iPad. La disponibilité du jeu dépend du pays ou de la région de ton compte Apple.",
     "copy": "Copier le lien",
     "copied": "Lien copié",
     "prev": "Image précédente",
@@ -102,8 +95,7 @@ const coveText = {
     "languages": "En anglais et en chinois",
     "language": "Langue",
     "privacy": "Politique de confidentialité",
-    "delete": "Demander la suppression du compte",
-    "androidLiveIos": "Android en test · Disponible sur iOS"
+    "delete": "Demander la suppression du compte"
   },
   "de": {
     "name": "Mochi Cove",
@@ -114,7 +106,7 @@ const coveText = {
     "tour": "Entdecken",
     "get": "Download",
     "try": "Jetzt spielen",
-    "availability": "Android im Test · Bald für iOS",
+    "availability": "Android im Test · Für iOS erhältlich",
     "playTitle": "Drei auf einen Streich!",
     "playText": "Tippe auf einen Schatz, um ihn abzulegen. Drei gleiche Schätze verschwinden zusammen. Findest du alle fünf Dreiergruppen, bevor die sechs Plätze voll sind?",
     "next": "Die Bucht erkunden",
@@ -131,10 +123,7 @@ const coveText = {
     "offlineQ": "Kann ich offline spielen?",
     "offlineA": "Als Gast kannst du die Story-Level offline spielen. Melde dich online an, um deinen Fortschritt zu sichern.",
     "android": "Der Download ist nur für eingeladene Tester verfügbar. Öffne Google Play mit dem Konto, mit dem du am Test teilnimmst.",
-    "ios": "Das Spiel ist im App Store ({region}) noch nicht erhältlich. Speichere den Link für später oder spiele hier im Browser.",
-    "checking": "App Store wird geprüft…",
-    "unknown": "Verfügbarkeit unbekannt. Prüfe den Eintrag in deinem App Store.",
-    "live": "Öffne den App Store auf deinem iPhone oder iPad, um das Spiel zu laden.",
+    "ios": "Öffne den App Store auf deinem iPhone oder iPad. Die Verfügbarkeit hängt vom Land oder der Region deines Apple Accounts ab.",
     "copy": "Link kopieren",
     "copied": "Link kopiert",
     "prev": "Vorheriges Bild",
@@ -155,8 +144,7 @@ const coveText = {
     "languages": "Auf Englisch und Chinesisch",
     "language": "Sprache",
     "privacy": "Datenschutzerklärung",
-    "delete": "Kontolöschung beantragen",
-    "androidLiveIos": "Android im Test · Für iOS erhältlich"
+    "delete": "Kontolöschung beantragen"
   },
   "ja": {
     "name": "もちもち湾",
@@ -167,7 +155,7 @@ const coveText = {
     "tour": "ゲーム紹介",
     "get": "ダウンロード",
     "try": "遊んでみる",
-    "availability": "Android はテスト中 · iOS は配信準備中",
+    "availability": "Android はテスト中 · iOS 配信中",
     "playTitle": "３つそろえて消そう！",
     "playText": "お宝をタップしてトレイに入れよう。同じものが３つそろうと消えるよ。６マスが埋まる前に、全部で５組のお宝を消せるかな？",
     "next": "もちもち湾を探検",
@@ -184,10 +172,7 @@ const coveText = {
     "offlineQ": "オフラインでも遊べますか？",
     "offlineA": "ゲストならメインステージをオフラインで遊べます。進行状況のバックアップには、オンラインでのログインが必要です。",
     "android": "現在は招待されたテスト参加者のみダウンロードできます。テストに参加したアカウントで Google Play を開いてください。",
-    "ios": "App Store（{region}）ではまだ配信されていません。リンクを保存して、配信まではこのページで遊んでみてください。",
-    "checking": "App Store を確認中…",
-    "unknown": "配信状況を確認できませんでした。お使いの App Store でご確認ください。",
-    "live": "iPhone または iPad の App Store からダウンロードできます。",
+    "ios": "iPhone または iPad で App Store を開いてください。配信状況は Apple Account の国または地域によって異なります。",
     "copy": "リンクをコピー",
     "copied": "コピーしました",
     "prev": "前の画面",
@@ -208,8 +193,7 @@ const coveText = {
     "languages": "英語・中国語でご案内します",
     "language": "言語",
     "privacy": "プライバシーポリシー",
-    "delete": "アカウント削除を申請",
-    "androidLiveIos": "Android はテスト中 · iOS 配信中"
+    "delete": "アカウント削除を申請"
   },
   "zh-CN": {
     "name": "糯糯海湾",
@@ -220,7 +204,7 @@ const coveText = {
     "tour": "游戏图鉴",
     "get": "下载游戏",
     "try": "试玩一局",
-    "availability": "Android 仅限测试用户 · iOS 暂未上架",
+    "availability": "Android 仅限测试用户 · iOS 已上架",
     "playTitle": "凑齐三个就消除！",
     "playText": "点一下宝物，把它放进收集槽。凑齐三个相同的宝物就能消除。只有六个格子，你能在装满之前找齐五组吗？",
     "next": "去海湾逛逛",
@@ -237,10 +221,7 @@ const coveText = {
     "offlineQ": "没有网络也可以玩吗？",
     "offlineA": "游客可以离线挑战主线关卡。需要备份进度时，请联网登录游戏账号。",
     "android": "目前仅限受邀测试用户下载。请用已加入测试的 Google 账号打开 Google Play，其他账号可能看不到游戏。",
-    "ios": "在 App Store（{region}）暂未查到这款游戏。可以先保存商店链接，或在网页上试玩一局。",
-    "checking": "正在查询 App Store…",
-    "unknown": "暂时无法确认上架状态，请前往当地 App Store 查看。",
-    "live": "请在 iPhone 或 iPad 上打开 App Store 下载游戏。",
+    "ios": "在 iPhone 或 iPad 上打开 App Store。能否下载取决于你的 Apple 账户所在的国家或地区。",
     "copy": "复制链接",
     "copied": "链接已复制",
     "prev": "上一张截图",
@@ -261,8 +242,7 @@ const coveText = {
     "languages": "提供中文和英文说明",
     "language": "语言",
     "privacy": "隐私政策",
-    "delete": "申请删除账号",
-    "androidLiveIos": "Android 仅限测试用户 · iOS 已上架"
+    "delete": "申请删除账号"
   },
   "zh-TW": {
     "name": "糯糯海灣",
@@ -273,7 +253,7 @@ const coveText = {
     "tour": "遊戲圖鑑",
     "get": "下載遊戲",
     "try": "試玩一局",
-    "availability": "Android 限測試玩家 · iOS 尚未上架",
+    "availability": "Android 限測試玩家 · iOS 已上架",
     "playTitle": "湊齊三個就消除！",
     "playText": "輕點寶物，把它放進收集欄。湊齊三個相同的寶物就能消除。只有六個格子，你能在裝滿前找齊五組嗎？",
     "next": "到海灣逛逛",
@@ -290,10 +270,7 @@ const coveText = {
     "offlineQ": "沒網路也能玩嗎？",
     "offlineA": "訪客可以離線挑戰主線關卡。如需備份進度，請連上網路並登入遊戲帳號。",
     "android": "目前僅限受邀的測試玩家下載。請使用已加入測試的 Google 帳號開啟 Google Play，其他帳號可能看不到遊戲。",
-    "ios": "在 App Store（{region}）尚未查到這款遊戲。可以先儲存商店連結，或在網頁上試玩一局。",
-    "checking": "正在查詢 App Store…",
-    "unknown": "暫時無法確認上架狀態，請前往當地 App Store 查看。",
-    "live": "請在 iPhone 或 iPad 上開啟 App Store 下載遊戲。",
+    "ios": "在 iPhone 或 iPad 上開啟 App Store。能否下載取決於你的 Apple 帳號所在的國家或地區。",
     "copy": "複製連結",
     "copied": "已複製連結",
     "prev": "上一張截圖",
@@ -314,7 +291,6 @@ const coveText = {
     "languages": "提供中文和英文說明",
     "language": "語言",
     "privacy": "隱私權政策",
-    "delete": "申請刪除帳號",
-    "androidLiveIos": "Android 限測試玩家 · iOS 已上架"
+    "delete": "申請刪除帳號"
   }
 };

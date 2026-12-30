@@ -120,16 +120,12 @@
     });
   }
 
-  // Keep native store links usable without JS. Load the public Apple listing only on request.
+  // Share the native store URLs with the dialog and clipboard.
   const links = $('#links');
   const launch = $('.launch');
   const status = $('.status');
   const copy = $('.copy button');
   const fallback = $('.copy input');
-  // Browser language is a storefront hint, independent of the page's text language.
-  const country = navigator.language.match(/-([A-Z]{2})$/)?.[1] || 'US';
-  const stateText = state => words[state].replace('{region}', country);
-  let appleRequest, appleState;
   function choose(platform) {
     const link = $('.store[data-platform="' + platform + '"]');
     const store = platform === 'ios' ? 'App Store' : 'Google Play';
@@ -142,31 +138,7 @@
     }
     fallback.hidden = true;
     $('span', copy).textContent = words.copy;
-    status.textContent = stateText(platform === 'ios' ? appleState || 'checking' : 'android');
-    if (platform === 'ios' && !appleState && !appleRequest) checkApple(link);
-  }
-  async function checkApple(link) {
-    const id = link.pathname.split('/id').pop();
-    const controller = new AbortController();
-    appleRequest = controller;
-    const timer = setTimeout(() => controller.abort(), 5000);
-    let state = 'unknown';
-    try {
-      const res = await fetch('https://itunes.apple.com/lookup?id=' + id + '&country=' + country,
-        {signal:controller.signal,referrerPolicy:'no-referrer',credentials:'omit'});
-      if (!res.ok) throw Error('Lookup unavailable');
-      const json = await res.json();
-      if (json.results.some(app => String(app.trackId) === id && app.bundleId === 'com.tinagame.nonobeatch')) state = 'live';
-      else if (json.resultCount === 0) state = 'ios';
-    } catch {
-      // Offline, blocked and timed out are all distinct from an unlisted game.
-    } finally {
-      clearTimeout(timer);
-      appleRequest = null;
-    }
-    if (state !== 'unknown') appleState = state;
-    if (launch.href === link.href) status.textContent = stateText(state);
-    if (state === 'live') $('.availability').textContent = words.androidLiveIos;
+    status.textContent = words[platform];
   }
   function showLinks(e) {
     if (e.ctrlKey || e.shiftKey || e.metaKey || e.altKey) return;
@@ -201,7 +173,6 @@
     document.title = words.title + ' · ' + words.support;
     $('meta[name=description]').content = words.hook + ' ' + words.story;
     all('[data-t]').forEach(el => { el.textContent = words[el.dataset.t]; });
-    if (appleState === 'live') $('.availability').textContent = words.androidLiveIos;
     locale.value = lang;
     locale.setAttribute('aria-label',words.language);
     $('#languageName').textContent = locale.selectedOptions[0].textContent;
